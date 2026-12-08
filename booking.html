@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pesan — KOOKA Residence Surabaya</title>
+  <meta name="description" content="Pesan kamar, layanan & tur KOOKA Residence Surabaya. Per malam, per jam, atau per sesi. Bayar aman lewat Xendit." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <img class="brand__logo" src="https://static.wixstatic.com/media/043a56_81105967f67b488abd56fe976db7c357~mv2.png/v1/fill/w_520,h_180,al_c,q_90,enc_auto/file.png" alt="KOOKA Residence Surabaya" />
+      </a>
+      <nav class="nav">
+        <a href="index.html#home" data-i18n="nav.home">Beranda</a>
+        <a href="index.html#rooms" data-i18n="nav.rooms">Kamar</a>
+        <a href="index.html#services" data-i18n="nav.services">Layanan</a>
+        <a href="menu.html" data-i18n="nav.menu">Menu</a>
+        <a href="index.html#location" data-i18n="nav.location">Lokasi</a>
+        <a href="index.html#contact" data-i18n="nav.contact">Kontak</a>
+        <a href="manage.html" data-i18n="nav.manage">Kelola Pesanan</a>
+      </nav>
+      <div class="header__actions">
+        <select class="currency-select" id="currencySelect" aria-label="Currency">
+          <option value="IDR">IDR</option>
+          <option value="USD">USD</option>
+          <option value="SGD">SGD</option>
+          <option value="AUD">AUD</option>
+        </select>
+        <div class="lang-toggle">
+          <button data-lang="id" class="active">ID</button>
+          <button data-lang="en">EN</button>
+        </div>
+        <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Page hero ===== -->
+  <section class="page-hero">
+    <div class="container">
+      <h1 data-i18n="bk.title">Pesan Masa Inap Anda</h1>
+      <p data-i18n="bk.sub">Pilih kamar atau layanan, tentukan jadwal, dan bayar aman lewat Xendit.</p>
+    </div>
+  </section>
+
+  <!-- ===== Booking ===== -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Steps -->
+      <div class="steps">
+        <div class="step active" id="ind-1"><span class="step__num">1</span><b data-i18n="bk.step1">Pilih</b></div>
+        <span class="step__sep"></span>
+        <div class="step" id="ind-2"><span class="step__num">2</span><b data-i18n="bk.step2">Detail Tamu</b></div>
+        <span class="step__sep"></span>
+        <div class="step" id="ind-3"><span class="step__num">3</span><b data-i18n="bk.step3">Pembayaran</b></div>
+      </div>
+
+      <div class="booking-layout">
+        <!-- LEFT: panels -->
+        <div>
+          <!-- STEP 1 -->
+          <div class="panel" id="panel-1">
+            <div class="bk-tabs" id="bkTabs">
+              <button type="button" data-cat="stay" class="active" data-i18n="bk.tab_stay">Menginap</button>
+              <button type="button" data-cat="service" data-i18n="bk.tab_service">Layanan &amp; Tur</button>
+            </div>
+
+            <h3 id="catalogHeading" data-i18n="bk.pickroom">1. Pilih Tipe Kamar</h3>
+            <div id="catalog"><!-- injected --></div>
+
+            <h3 style="margin-top:28px" data-i18n="bk.schedule">Jadwal &amp; Tamu</h3>
+            <div id="scheduleFields"><!-- injected by unit --></div>
+
+            <p class="err" style="color:var(--danger);font-size:.88rem;display:none;margin-bottom:12px"></p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <button class="btn btn--ghost" id="addToCart" data-i18n="bk.add">+ Tambah ke Pesanan</button>
+              <button class="btn btn--primary" data-next="2" data-i18n="bk.next">Lanjut</button>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="panel hidden" id="panel-2">
+            <h3 data-i18n="bk.guestdetail">2. Detail Tamu</h3>
+            <div class="form-row">
+              <div class="field"><label data-i18n="bk.fname">Nama Lengkap</label><input type="text" id="g-name" /></div>
+              <div class="field"><label data-i18n="bk.email">Email</label><input type="email" id="g-email" /></div>
+            </div>
+            <div class="field"><label data-i18n="bk.phone">No. WhatsApp</label><input type="tel" id="g-phone" placeholder="08xxxxxxxxxx" /></div>
+            <div class="field"><label data-i18n="bk.note">Catatan (opsional)</label><textarea id="g-note" data-i18n-ph="bk.note_ph"></textarea></div>
+            <p class="err" style="color:var(--danger);font-size:.88rem;display:none;margin-bottom:12px"></p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <button class="btn btn--ghost" data-back="1" data-i18n="bk.back">Kembali</button>
+              <button class="btn btn--primary" data-next="3" data-i18n="bk.topay">Lanjut ke Pembayaran</button>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="panel hidden" id="panel-3">
+            <h3 data-i18n="bk.payment">3. Metode Pembayaran</h3>
+            <span class="xendit-badge">🔒 <span data-i18n="bk.securedby">Pembayaran aman diproses oleh Xendit</span></span>
+            <div class="pay-methods" id="payMethods">
+              <label class="pay-method"><input type="radio" name="pm" value="qris" hidden /><span class="pm-ic">📱</span><span class="pm-name"><b data-i18n="pm.qris">QRIS</b><span data-i18n="pm.qris_d">Semua e-wallet &amp; m-banking</span></span></label>
+              <label class="pay-method"><input type="radio" name="pm" value="va" hidden /><span class="pm-ic">🏦</span><span class="pm-name"><b data-i18n="pm.va">Virtual Account</b><span data-i18n="pm.va_d">BCA, Mandiri, BNI, BRI</span></span></label>
+              <label class="pay-method"><input type="radio" name="pm" value="ewallet" hidden /><span class="pm-ic">👛</span><span class="pm-name"><b data-i18n="pm.ewallet">E-Wallet</b><span data-i18n="pm.ewallet_d">OVO, DANA, GoPay, ShopeePay</span></span></label>
+              <label class="pay-method"><input type="radio" name="pm" value="card" hidden /><span class="pm-ic">💳</span><span class="pm-name"><b data-i18n="pm.card">Kartu Kredit/Debit</b><span data-i18n="pm.card_d">Visa, Mastercard, JCB</span></span></label>
+            </div>
+            <p class="err" style="color:var(--danger);font-size:.88rem;display:none;margin:14px 0"></p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+              <button class="btn btn--ghost" data-back="2" data-i18n="bk.back">Kembali</button>
+              <button class="btn btn--sand" id="payBtn"><span data-i18n="bk.pay">Bayar</span>&nbsp;<span id="payAmount"></span></button>
+            </div>
+          </div>
+
+          <!-- PROCESSING -->
+          <div class="panel hidden" id="panel-processing">
+            <div class="spinner"></div>
+            <p class="center" data-i18n="bk.processing">Memproses pembayaran melalui Xendit...</p>
+          </div>
+
+          <!-- QRIS mock -->
+          <div class="panel hidden" id="panel-qris">
+            <h3 class="center" data-i18n="bk.qris_t">Scan QRIS untuk membayar</h3>
+            <div class="qris-box">
+              <img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=KOOKA-XENDIT-PAYMENT" alt="QRIS" />
+              <p style="font-weight:700;font-size:1.2rem;color:var(--sage-900)" id="qrisAmount"></p>
+              <p class="muted-note" data-i18n="bk.qris_d">Buka aplikasi e-wallet atau mobile banking Anda, lalu scan kode di atas.</p>
+            </div>
+            <button class="btn btn--primary btn--block" id="simulateBtn" style="margin-top:20px" data-i18n="bk.simulate">Simulasikan Pembayaran Berhasil</button>
+          </div>
+
+          <!-- SUCCESS -->
+          <div class="panel hidden" id="panel-success">
+            <div class="success-box">
+              <div class="big-ic">✓</div>
+              <h3 data-i18n="bk.success_t">Pembayaran Berhasil!</h3>
+              <p style="color:var(--muted);max-width:40ch;margin:8px auto 0" data-i18n="bk.success_d">Terima kasih, pesanan Anda telah dikonfirmasi.</p>
+              <p style="margin-top:18px;font-size:.85rem;color:var(--muted)" data-i18n="bk.booking_code">Kode Booking</p>
+              <span class="code" id="bookingCode">KOOKA-XXXX</span>
+              <div style="margin-top:18px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+                <a href="index.html" class="btn btn--ghost" data-i18n="bk.backhome">Kembali ke Beranda</a>
+                <a href="manage.html" id="manageLink" class="btn btn--primary" data-i18n="bk.manage">Kelola Pesanan</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: summary -->
+        <aside class="summary" id="summary">
+          <h3 data-i18n="bk.summary">Ringkasan Pesanan</h3>
+          <img class="summary__img" id="sum-img" src="" alt="" style="display:none" />
+          <div id="sumRows"></div>
+          <div class="summary__total"><span data-i18n="bk.total">Total</span><b id="sum-total">Rp 0</b></div>
+          <p class="muted-note" data-i18n="price.fxnote">Mata uang asing hanya perkiraan; pembayaran final dalam IDR.</p>
+          <p class="muted-note">🔒 <span data-i18n="bk.securedby">Pembayaran aman diproses oleh Xendit</span></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <a href="#" data-wa class="wa-float" aria-label="WhatsApp">💬</a>
+
+  <script src="js/currency.js"></script>
+  <script src="js/rooms.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>

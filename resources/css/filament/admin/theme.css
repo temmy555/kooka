@@ -1,0 +1,13 @@
+@import '/vendor/filament/filament/resources/css/theme.css';
+
+/* Tailwind v4 tidak lagi pakai tailwind.config.js content[] — pemindaian
+   kelas util dikontrol lewat @source di sini. Tanpa file tema khusus ini,
+   panel admin hanya memakai CSS bawaan Filament (hanya kelas yang dipakai
+   komponen Filament sendiri) — kelas Tailwind apa pun yang kita tulis di
+   Page/Resource kustom (grid, warna semantik custom, ukuran custom, dst)
+   akan diam-diam TIDAK muncul di CSS terkompilasi, sehingga tampil polos
+   tanpa style meski HTML-nya benar. Baris @source di bawah memastikan
+   seluruh file kustom panel admin (Pages, Resources, Widgets, dan view
+   Blade filament/*) ikut dipindai Tailwind. */
+@source '../../../../app/Filament';
+@source '../../../../resources/views/filament';

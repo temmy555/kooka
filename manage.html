@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kelola Pesanan — KOOKA Residence Surabaya</title>
+  <meta name="description" content="Lihat & kelola pesanan KOOKA Residence Surabaya dengan kode booking dan email Anda." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <img class="brand__logo" src="https://static.wixstatic.com/media/043a56_81105967f67b488abd56fe976db7c357~mv2.png/v1/fill/w_520,h_180,al_c,q_90,enc_auto/file.png" alt="KOOKA Residence Surabaya" />
+      </a>
+      <nav class="nav">
+        <a href="index.html#home" data-i18n="nav.home">Beranda</a>
+        <a href="index.html#rooms" data-i18n="nav.rooms">Kamar</a>
+        <a href="index.html#services" data-i18n="nav.services">Layanan</a>
+        <a href="menu.html" data-i18n="nav.menu">Menu</a>
+        <a href="index.html#contact" data-i18n="nav.contact">Kontak</a>
+        <a href="manage.html" data-i18n="nav.manage">Kelola Pesanan</a>
+        <a href="booking.html" class="btn btn--primary" data-i18n="nav.book">Pesan Sekarang</a>
+      </nav>
+      <div class="header__actions">
+        <select class="currency-select" id="currencySelect" aria-label="Currency">
+          <option value="IDR">IDR</option>
+          <option value="USD">USD</option>
+          <option value="SGD">SGD</option>
+          <option value="AUD">AUD</option>
+        </select>
+        <div class="lang-toggle">
+          <button data-lang="id" class="active">ID</button>
+          <button data-lang="en">EN</button>
+        </div>
+        <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Page hero ===== -->
+  <section class="page-hero">
+    <div class="container">
+      <h1 data-i18n="mg.title">Kelola Pesanan</h1>
+      <p data-i18n="mg.sub">Masukkan kode booking dan email yang Anda gunakan saat memesan untuk melihat detail pesanan.</p>
+    </div>
+  </section>
+
+  <!-- ===== Lookup ===== -->
+  <section class="section">
+    <div class="container" style="max-width:680px">
+      <div class="form-card">
+        <div class="form-row">
+          <div class="field"><label data-i18n="mg.code">Kode Booking</label><input type="text" id="mgCode" placeholder="KOOKA-XXXXX" /></div>
+          <div class="field"><label data-i18n="mg.email">Email</label><input type="email" id="mgEmail" placeholder="email@contoh.com" /></div>
+        </div>
+        <button class="btn btn--primary btn--block" id="mgFind" data-i18n="mg.find">Cari Pesanan</button>
+        <p id="mgError" style="color:var(--danger);font-size:.9rem;display:none;margin-top:14px"></p>
+      </div>
+
+      <div id="mgResult"><!-- injected --></div>
+
+      <p class="muted-note center" style="margin-top:20px" data-i18n="mg.localnote">Catatan: di prototipe ini data pesanan tersimpan di browser Anda. Pada versi live, data akan diambil dari server.</p>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <div class="brand">
+            <span class="brand__mark">K</span>
+            <span class="brand__name">KOOKA<small>Residence Surabaya</small></span>
+          </div>
+          <p data-i18n="footer.tagline">Tempat retret tenang untuk momen-momen lembut Anda di Surabaya.</p>
+          <div class="socials">
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" data-social="instagram">IG</a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" data-social="facebook">FB</a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok" data-social="tiktok">TT</a>
+            <a href="#" data-wa aria-label="WhatsApp" data-social="whatsapp">WA</a>
+          </div>
+        </div>
+        <div>
+          <h4 data-i18n="footer.explore">Jelajahi</h4>
+          <div class="footer__links">
+            <a href="index.html#home" data-i18n="nav.home">Beranda</a>
+            <a href="index.html#rooms" data-i18n="nav.rooms">Kamar</a>
+            <a href="menu.html" data-i18n="nav.menu">Menu</a>
+            <a href="booking.html" data-i18n="nav.book">Pesan Sekarang</a>
+            <a href="manage.html" data-i18n="nav.manage">Kelola Pesanan</a>
+          </div>
+        </div>
+        <div>
+          <h4 data-i18n="footer.contact">Kontak</h4>
+          <div class="footer__links">
+            <a href="#" data-wa>+62 838-3145-5142</a>
+            <a href="mailto:hello@kookaresidencesurabaya.com">hello@kookaresidence...</a>
+            <span>Jl. Darmo Permai Selatan XVI/28</span>
+            <span>Surabaya, Jawa Timur</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span data-i18n="footer.rights">© 2026 KOOKA Residence. Hak cipta dilindungi.</span>
+        <span>Surabaya, East Java, Indonesia</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" data-wa class="wa-float" aria-label="WhatsApp">💬</a>
+
+  <script src="js/currency.js"></script>
+  <script src="js/rooms.js"></script>
+  <script src="js/manage.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

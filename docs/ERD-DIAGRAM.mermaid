@@ -1,0 +1,218 @@
+erDiagram
+    %% KOOKA Residence Surabaya — ERD visual, turunan dari docs/ERD.md
+    %% Catatan: relasi polymorphic (bookable_*, blockable_*) digambar sebagai
+    %% relasi logis ke kedua kemungkinan tabel, TANPA FK constraint keras di DB
+    %% (integritas dijaga di Service layer, lihat ERD.md prinsip #4).
+    %% Entitas berlabel (DITUNDA) belum dibangun di migration awal.
+
+    ROOMS ||--o{ STAY_INVENTORY : "allotment per tanggal"
+    ROOMS ||--o{ PRICE_OVERRIDES : "diskon / harga musiman (polymorphic)"
+    ROOMS ||--o{ CLEANING_TASKS : "jadwal per tipe kamar"
+    ROOMS ||--o{ BOOKING_ITEMS : "dipesan (polymorphic)"
+    ROOMS ||--o{ ROOM_UNITS : "unit fisik (DITUNDA)"
+    ROOMS ||--o{ BLOCKS : "blokir manual (polymorphic)"
+
+    SERVICES ||--o{ SERVICE_CAPACITY : "kapasitas per slot"
+    SERVICES ||--o{ PRICE_OVERRIDES : "diskon / harga musiman (polymorphic)"
+    SERVICES ||--o{ BOOKING_ITEMS : "dipesan (polymorphic)"
+    SERVICES ||--o{ BLOCKS : "blokir manual (polymorphic)"
+
+    BOOKINGS ||--o{ BOOKING_ITEMS : berisi
+    BOOKINGS ||--o{ CANCELLATION_REQUESTS : "bisa diajukan"
+    BOOKINGS ||--o{ REFUNDS : "bisa punya"
+    BOOKINGS ||--o{ XENDIT_EVENTS : "via kode/external_id (soft link)"
+
+    BOOKING_ITEMS ||--o{ STAY_ASSIGNMENTS : "assign unit fisik (DITUNDA)"
+    BOOKING_ITEMS ||--o{ CLEANING_TASKS : "trigger checkout (opsional)"
+    ROOM_UNITS ||--o{ STAY_ASSIGNMENTS : ditempati
+
+    CANCELLATION_REQUESTS ||--o{ REFUNDS : memicu
+
+    ADMINS ||--o{ CANCELLATION_REQUESTS : menyetujui
+    ADMINS ||--o{ REFUNDS : mengeksekusi
+    ADMINS ||--o{ BLOCKS : membuat
+    ADMINS ||--o{ EXPENSES : mencatat
+    ADMINS ||--o{ PURCHASES : mencatat
+    ADMINS ||--o{ INVENTORY_TRANSACTIONS : mencatat
+    ADMINS ||--o{ CLEANING_TASKS : menyelesaikan
+    ADMINS }o--o{ ROLES : "punya (spatie/laravel-permission, via pivot)"
+
+    INVENTORY_ITEMS ||--o{ INVENTORY_TRANSACTIONS : memiliki
+    PURCHASES }o--o| INVENTORY_ITEMS : "tag opsional, tidak otomatis"
+
+    MENU_ITEMS {
+        bigint id PK
+        string category
+        integer price_idr
+        boolean active
+    }
+
+    ROOMS {
+        bigint id PK
+        string type
+        integer price_idr
+        smallint capacity
+        boolean active
+    }
+
+    ROOM_UNITS {
+        bigint id PK
+        bigint room_type_id FK
+        string unit_label
+    }
+
+    SERVICES {
+        bigint id PK
+        string unit
+        integer price_idr
+        smallint capacity
+    }
+
+    PRICE_OVERRIDES {
+        bigint id PK
+        string bookable_type
+        bigint bookable_id
+        integer override_price_idr
+        date date_start
+        date date_end
+        boolean show_strikethrough
+    }
+
+    STAY_INVENTORY {
+        bigint id PK
+        bigint room_type_id FK
+        date date
+        smallint units_total
+        smallint units_booked
+    }
+
+    SERVICE_CAPACITY {
+        bigint id PK
+        bigint service_id FK
+        date date
+        smallint capacity_total
+        smallint capacity_booked
+    }
+
+    BLOCKS {
+        bigint id PK
+        string blockable_type
+        bigint blockable_id
+        date date_start
+        date date_end
+        bigint created_by FK
+    }
+
+    STAY_ASSIGNMENTS {
+        bigint id PK
+        bigint booking_item_id FK
+        bigint room_unit_id FK
+        string status
+    }
+
+    BOOKINGS {
+        bigint id PK
+        string code
+        string guest_email
+        string guest_country
+        string status
+        integer total_idr
+        string payment_method
+        string xendit_invoice_id
+    }
+
+    BOOKING_ITEMS {
+        bigint id PK
+        bigint booking_id FK
+        string bookable_type
+        bigint bookable_id
+        string unit
+        integer price_idr
+        integer subtotal_idr
+    }
+
+    XENDIT_EVENTS {
+        bigint id PK
+        string event_id
+        string type
+    }
+
+    CANCELLATION_REQUESTS {
+        bigint id PK
+        bigint booking_id FK
+        string status
+        bigint resolved_by FK
+    }
+
+    REFUNDS {
+        bigint id PK
+        bigint booking_id FK
+        bigint cancellation_request_id FK
+        string method
+        string status
+        bigint initiated_by FK
+    }
+
+    EXPENSES {
+        bigint id PK
+        string category
+        integer amount_idr
+        bigint recorded_by FK
+    }
+
+    PURCHASES {
+        bigint id PK
+        string item_name
+        integer total_idr
+        bigint inventory_item_id FK
+        bigint recorded_by FK
+    }
+
+    INVENTORY_ITEMS {
+        bigint id PK
+        string name
+        decimal current_stock
+        decimal min_threshold
+    }
+
+    INVENTORY_TRANSACTIONS {
+        bigint id PK
+        bigint inventory_item_id FK
+        string type
+        decimal qty
+        bigint recorded_by FK
+    }
+
+    CLEANING_TASKS {
+        bigint id PK
+        bigint room_type_id FK
+        bigint booking_item_id FK
+        string trigger_source
+        string status
+        bigint completed_by FK
+    }
+
+    CONTENT_BLOCKS {
+        bigint id PK
+        string page
+        string block_key
+        string type
+    }
+
+    ADMINS {
+        bigint id PK
+        string name
+        string email
+    }
+
+    SETTINGS {
+        bigint id PK
+        string key
+        string value
+        string type
+    }
+
+    ROLES {
+        bigint id PK
+        string name
+    }
